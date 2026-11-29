@@ -21,16 +21,18 @@ Da ora **ogni `git push` su `main` = nuova versione online** (build log visibile
 Pages → il tuo progetto → **Custom domains** → aggiungi es. `orientamento.its-ictacademy.com`.
 Se il dominio è già su Cloudflare DNS è immediato; altrimenti copi i 2 record DNS indicati.
 
-## Alternativa senza dashboard: GitHub Action (automatica al push)
+## Deploy automatico su Cloudflare Workers (consigliato)
 
-Il file `.github/workflows/cloudflare-pages.yml` è già pronto. Ti servono solo 2 secret nel repo:
-- Vai su GitHub → repo → **Settings → Secrets and variables → Actions → New repository secret**
-- Crea `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID`
-  - API token: Cloudflare dashboard → profilo → **API Tokens** → *Create Token* → template **Cloudflare Pages:Edit**
-  - Account ID: Cloudflare dashboard → Workers & Pages → in alto a destra (o nell'URL)
-- Al primo push con i secret il workflow pubblica su Pages (project name: `presentazione-ai-orientamento`)
+Il file `.github/workflows/cloudflare-workers.yml` deploya automaticamente su
+`https://presentazione-ai-orientamento-dic2026.maurizio-nicoletta.workers.dev` a ogni push su `main`.
 
-> Usa **o** il connect-to-git della dashboard **o** la Action, non entrambi sullo stesso progetto.
+Servono 2 secret nel repo (GitHub → repo → **Settings → Secrets and variables → Actions → New repository secret**):
+- `CLOUDFLARE_API_TOKEN` — Cloudflare dashboard → profilo (in alto a destra) → **API Tokens** → *Create Token* → template **Edit Cloudflare Workers**
+- `CLOUDFLARE_ACCOUNT_ID` — Cloudflare dashboard → *Workers & Pages* → in basso a destra (o nella pagina del worker)
+
+⚠️ Il token non va mai incollato in chat o nei file: solo nei Secret di GitHub.
+Config già pronte nella root del repo: `wrangler.toml` + `worker.js` (Workers Static Assets).
+Per forzare un deploy subito senza push: GitHub → **Actions** → "Deploy to Cloudflare Workers" → *Run workflow*.
 
 ## Deploy manuale una tantum (senza Git)
 ```bash
