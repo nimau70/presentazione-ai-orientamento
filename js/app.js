@@ -259,8 +259,8 @@
         c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); c.setAttribute('r', r * 0.45);
         c.setAttribute('class', 'hub');
         gh.appendChild(c);
-        if (gw >= 1.0 || label === 'N. Virginia') {
-          const collides = placedLabels.some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 64);
+        if (gw >= 0.8 || label === 'N. Virginia') {
+          const collides = placedLabels.some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 70);
           if (!collides) {
             placedLabels.push(p);
             const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');

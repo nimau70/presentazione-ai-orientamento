@@ -285,3 +285,17 @@ h2.big {
 /* --- slides 22-23: immagini dal sito ITS --- */
 .itsrow { display: flex; gap: 14px; margin-top: 16px; }
 .itsrow .imgframe { flex: 1; height: clamp(130px, 19vh, 200px); }
+
+/* --- slide 2: card agenda con immagini ~2x più alte --- */
+.ag .agimg { height: clamp(170px, 25vh, 290px); }
+
+/* --- slide 17: card filiera ~2x più alte, loghi che riempiono la card --- */
+.chain .step { min-height: clamp(260px, 36vh, 360px); display: flex; flex-direction: column; justify-content: center; }
+.chain .step .lg { flex: 1; height: auto; min-height: clamp(100px, 15vh, 150px); margin-bottom: 14px; }
+.chain .step .lg img { max-height: clamp(80px, 12vh, 120px); max-width: 82%; }
+
+/* --- slide 21: 6 card su due righe (3+3) --- */
+.thumbrow .imgframe { width: clamp(200px, 27vw, 320px); }
+
+/* --- slide 22: card immagini ITS ~2x più alte --- */
+.itsrow .imgframe { height: clamp(220px, 34vh, 360px); }
