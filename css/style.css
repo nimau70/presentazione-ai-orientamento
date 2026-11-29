@@ -299,3 +299,6 @@ h2.big {
 
 /* --- slide 22: card immagini ITS ~2x più alte --- */
 .itsrow .imgframe { height: clamp(220px, 34vh, 360px); }
+
+/* --- slide 21: card con logo strumento (contenuto centrato, non tagliato) --- */
+.thumbrow .imgframe.logo img { object-fit: contain; padding: 16%; background: #0b1120; }
